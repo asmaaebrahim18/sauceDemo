@@ -13,6 +13,10 @@ public class Header extends BasePage {
     private final By cartBadge = By.cssSelector("[data-test='shopping-cart-badge']");
     private final By cartLink = By.cssSelector("[data-test='shopping-cart-link']");
 
+    private final By menuButton = By.id("react-burger-menu-btn");
+    private final By menuPanel = By.className("bm-menu-wrap");
+    private final By logoutLink = By.id("logout_sidebar_link");
+
     public Header(WebDriver driver) {
         super(driver);
     }
@@ -26,5 +30,12 @@ public class Header extends BasePage {
     public void openCart() {
         click(cartLink);
         waitUntilUrlContains("cart.html");
+    }
+
+    public void logout() {
+        click(menuButton);
+        // The menu slides in from the left; wait until it stops so the click doesn't miss
+        wait.until(d -> d.findElement(menuPanel).getRect().getX() == 0);
+        click(logoutLink);
     }
 }
