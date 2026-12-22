@@ -26,7 +26,7 @@ Defaults are in `src/main/resources/config.properties`.
 
 | Class | Focus | Cases |
 |-------|-------|-------|
-| `LoginTest` | valid login, wrong password, locked out user | 3 |
+| `LoginTest` | 5 valid users, 7 invalid logins, closing the error, 3 pages that need login | 16 |
 | `LogoutTest` | logout, products page blocked after logout | 2 |
 | `SelectProductsTest` | cart badge, cart contents, prices | 3 |
 | `SortProductsTest` | sort by name and by price, both directions | 4 |
