@@ -7,6 +7,8 @@ import org.openqa.selenium.WebDriver;
 public class CheckoutOverviewPage extends BasePage {
 
     private final By itemTotalLabel = By.cssSelector("[data-test='subtotal-label']");
+    private final By taxLabel = By.cssSelector("[data-test='tax-label']");
+    private final By totalLabel = By.cssSelector("[data-test='total-label']");
     private final By finishButton = By.id("finish");
 
     public CheckoutOverviewPage(WebDriver driver) {
@@ -25,6 +27,14 @@ public class CheckoutOverviewPage extends BasePage {
 
     public double getItemTotal() {
         return toPrice(getText(itemTotalLabel));
+    }
+
+    public double getTax() {
+        return toPrice(getText(taxLabel));
+    }
+
+    public double getTotal() {
+        return toPrice(getText(totalLabel));
     }
 
     public void clickFinish() {

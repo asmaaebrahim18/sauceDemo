@@ -4,6 +4,7 @@
     <test name="SauceDemoTests">
         <classes>
             <class name="tests.LoginTest"/>
+            <class name="tests.LogoutTest"/>
             <class name="tests.SelectProductsTest"/>
             <class name="tests.SortProductsTest"/>
             <class name="tests.RemoveProductsTest"/>

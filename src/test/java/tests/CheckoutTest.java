@@ -16,6 +16,8 @@ import testdata.Users;
 
 public class CheckoutTest extends TestBase {
 
+    private static final double TAX_RATE = 0.08;
+
     @BeforeMethod
     public void loginAndOpenCheckout() {
         new LoginPage(getDriver()).login(Users.STANDARD, Users.PASSWORD);
@@ -79,6 +81,18 @@ public class CheckoutTest extends TestBase {
 
         Assert.assertTrue(new ProductsPage(getDriver()).isOpened(), "Back Home should open the Products page");
         Assert.assertEquals(new Header(getDriver()).getCartBadgeCount(), 0, "Cart should be empty after the order");
+    }
+
+    @Description("Check the tax is 8% of the item total and the total is the item total plus tax")
+    @Test(priority = 4)
+    public void taxAndTotal() {
+        CheckoutOverviewPage overviewPage = continueToOverview();
+
+        double itemTotal = overviewPage.getItemTotal();
+        double expectedTax = Math.round(itemTotal * TAX_RATE * 100) / 100.0;
+        Assert.assertEquals(overviewPage.getTax(), expectedTax, 0.001, "Tax should be 8% of the item total");
+        Assert.assertEquals(overviewPage.getTotal(), itemTotal + expectedTax, 0.001,
+                "Total should equal the item total plus tax");
     }
 
     private CheckoutOverviewPage continueToOverview() {

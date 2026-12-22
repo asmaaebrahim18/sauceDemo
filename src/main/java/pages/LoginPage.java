@@ -20,6 +20,10 @@ public class LoginPage extends BasePage {
         click(loginButton);
     }
 
+    public boolean isOpened() {
+        return waitForVisible(loginButton).isDisplayed();
+    }
+
     public String getErrorMessage() {
         return getText(errorMessage);
     }
