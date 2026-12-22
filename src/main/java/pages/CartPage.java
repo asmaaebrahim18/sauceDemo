@@ -25,6 +25,10 @@ public class CartPage extends BasePage {
         return toPrice(getText(price));
     }
 
+    public void removeProduct(String productName) {
+        click(By.xpath(itemByName(productName) + "//button[text()='Remove']"));
+    }
+
     public void clickCheckout() {
         click(checkoutButton);
         waitUntilUrlContains("checkout-step-one");

@@ -28,4 +28,6 @@ Defaults are in `src/main/resources/config.properties`.
 |-------|-------|-------|
 | `LoginTest` | valid login, wrong password, locked out user | 3 |
 | `SelectProductsTest` | cart badge, cart contents, prices | 3 |
+| `SortProductsTest` | sort by name and by price, both directions | 4 |
+| `RemoveProductsTest` | remove from products page, remove from cart, empty cart | 3 |
 | `CheckoutTest` | required fields, complete order, receipt | 3 |
