@@ -9,6 +9,7 @@ public class LoginPage extends BasePage {
     private final By passwordField = By.id("password");
     private final By loginButton = By.id("login-button");
     private final By errorMessage = By.cssSelector("[data-test='error']");
+    private final By errorCloseButton = By.cssSelector("[data-test='error-button']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -26,5 +27,14 @@ public class LoginPage extends BasePage {
 
     public String getErrorMessage() {
         return getText(errorMessage);
+    }
+
+    /** True when an error is on the page right now; it does not wait. */
+    public boolean isErrorShown() {
+        return !driver.findElements(errorMessage).isEmpty();
+    }
+
+    public void closeError() {
+        click(errorCloseButton);
     }
 }
