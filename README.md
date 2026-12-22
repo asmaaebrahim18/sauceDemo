@@ -1,0 +1,31 @@
+# Selenium POM - SauceDemo
+
+Page Object Model automation for [SauceDemo](https://www.saucedemo.com/).
+
+- Java 17+, Selenium 4, TestNG, Maven
+- Allure reporting, screenshot on failure
+- Runs on Firefox
+
+## Structure
+
+    src/main/java/pages         one class per page
+    src/main/java/components    parts shared by pages (header)
+    src/main/java/utilities     config, driver, screenshots
+    src/test/java/tests         test classes
+    src/test/java/listeners     TestNG listeners
+    src/test/java/testdata      users and products
+
+## Run
+
+    mvn clean test
+    allure serve target/allure-results
+
+Defaults are in `src/main/resources/config.properties`.
+
+## Coverage
+
+| Class | Focus | Cases |
+|-------|-------|-------|
+| `LoginTest` | valid login, wrong password, locked out user | 3 |
+| `SelectProductsTest` | cart badge, cart contents, prices | 3 |
+| `CheckoutTest` | required fields, complete order, receipt | 3 |

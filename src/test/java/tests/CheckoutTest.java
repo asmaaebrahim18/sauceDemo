@@ -1,0 +1,90 @@
+package tests;
+
+import components.Header;
+import io.qameta.allure.Description;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import pages.CartPage;
+import pages.CheckoutCompletePage;
+import pages.CheckoutInfoPage;
+import pages.CheckoutOverviewPage;
+import pages.LoginPage;
+import pages.ProductsPage;
+import testdata.Products;
+import testdata.Users;
+
+public class CheckoutTest extends TestBase {
+
+    @BeforeMethod
+    public void loginAndOpenCheckout() {
+        new LoginPage(getDriver()).login(Users.STANDARD, Users.PASSWORD);
+
+        ProductsPage productsPage = new ProductsPage(getDriver());
+        productsPage.addProductToCart(Products.FLEECE_JACKET);
+        productsPage.addProductToCart(Products.BOLT_T_SHIRT);
+        new Header(getDriver()).openCart();
+
+        new CartPage(getDriver()).clickCheckout();
+    }
+
+    @Description("Leave first name, then last name, then zip empty and check each error, then continue with a full form")
+    @Test(priority = 1)
+    public void checkoutInformationRequiredFields() {
+        CheckoutInfoPage infoPage = new CheckoutInfoPage(getDriver());
+
+        infoPage.fillInformation("", "User", "12345");
+        infoPage.clickContinue();
+        Assert.assertEquals(infoPage.getErrorMessage(), "Error: First Name is required");
+
+        infoPage.fillInformation("Test", "", "12345");
+        infoPage.clickContinue();
+        Assert.assertEquals(infoPage.getErrorMessage(), "Error: Last Name is required");
+
+        infoPage.fillInformation("Test", "User", "");
+        infoPage.clickContinue();
+        Assert.assertEquals(infoPage.getErrorMessage(), "Error: Postal Code is required");
+
+        infoPage.fillInformation("Test", "User", "12345");
+        infoPage.clickContinue();
+        Assert.assertTrue(new CheckoutOverviewPage(getDriver()).isOpened(), "Checkout overview page should open");
+    }
+
+    @Description("Check the item total equals the sum of both product prices, then finish the order")
+    @Test(priority = 2)
+    public void completeOrder() {
+        CheckoutOverviewPage overviewPage = continueToOverview();
+
+        double jacketPrice = overviewPage.getProductPrice(Products.FLEECE_JACKET);
+        double tShirtPrice = overviewPage.getProductPrice(Products.BOLT_T_SHIRT);
+        Assert.assertEquals(overviewPage.getItemTotal(), jacketPrice + tShirtPrice, 0.001,
+                "Item total should equal the sum of both product prices");
+
+        overviewPage.clickFinish();
+
+        Assert.assertEquals(new CheckoutCompletePage(getDriver()).getCompleteMessage(), "Thank you for your order!");
+    }
+
+    @Description("After Finish, check the receipt page and that Back Home returns to an empty cart")
+    @Test(priority = 3)
+    public void orderReceiptAfterFinish() {
+        continueToOverview().clickFinish();
+
+        CheckoutCompletePage completePage = new CheckoutCompletePage(getDriver());
+        Assert.assertEquals(completePage.getCompleteMessage(), "Thank you for your order!");
+        Assert.assertTrue(completePage.getCompleteText().contains("Your order has been dispatched"),
+                "Receipt should say the order has been dispatched");
+
+        completePage.clickBackHome();
+
+        Assert.assertTrue(new ProductsPage(getDriver()).isOpened(), "Back Home should open the Products page");
+        Assert.assertEquals(new Header(getDriver()).getCartBadgeCount(), 0, "Cart should be empty after the order");
+    }
+
+    private CheckoutOverviewPage continueToOverview() {
+        CheckoutInfoPage infoPage = new CheckoutInfoPage(getDriver());
+        infoPage.fillInformation("Test", "User", "12345");
+        infoPage.clickContinue();
+        return new CheckoutOverviewPage(getDriver());
+    }
+}
