@@ -1,5 +1,7 @@
 # Selenium POM - SauceDemo
 
+[![Tests](https://github.com/asmaaebrahim18/sauceDemo/actions/workflows/tests.yml/badge.svg)](https://github.com/asmaaebrahim18/sauceDemo/actions/workflows/tests.yml)
+
 Page Object Model automation for [SauceDemo](https://www.saucedemo.com/).
 
 - Java 17+, Selenium 4, TestNG, Maven
@@ -21,6 +23,9 @@ Page Object Model automation for [SauceDemo](https://www.saucedemo.com/).
     allure serve target/allure-results
 
 Defaults are in `src/main/resources/config.properties`.
+
+GitHub Actions runs the suite on headless Firefox for every pull request and every push to `main`.
+Reports and failure screenshots are saved with each run as `test-results`.
 
 ## Coverage
 
