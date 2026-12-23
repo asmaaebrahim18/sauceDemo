@@ -95,6 +95,43 @@ public class CheckoutTest extends TestBase {
                 "Total should equal the item total plus tax");
     }
 
+    @Description("Cancel on the information page returns to the cart and keeps the products")
+    @Test(priority = 5)
+    public void cancelOnInformationPage() {
+        new CheckoutInfoPage(getDriver()).clickCancel();
+
+        Assert.assertEquals(new CartPage(getDriver()).getCartItemsCount(), 2, "Cart should keep 2 products");
+    }
+
+    @Description("Cancel on the overview page returns to Products and keeps the cart")
+    @Test(priority = 6)
+    public void cancelOnOverviewPage() {
+        continueToOverview().clickCancel();
+
+        Assert.assertTrue(new ProductsPage(getDriver()).isOpened(), "Products page should open");
+        Assert.assertEquals(new Header(getDriver()).getCartBadgeCount(), 2, "Cart should keep 2 products");
+    }
+
+    @Description("The overview lists exactly the products that were added")
+    @Test(priority = 7)
+    public void overviewListsSelectedProducts() {
+        CheckoutOverviewPage overviewPage = continueToOverview();
+        Assert.assertTrue(overviewPage.isOpened(), "Checkout overview page should open");
+
+        Assert.assertEquals(overviewPage.getItemsCount(), 2, "Overview should show 2 products");
+        Assert.assertTrue(overviewPage.isProductListed(Products.FLEECE_JACKET));
+        Assert.assertTrue(overviewPage.isProductListed(Products.BOLT_T_SHIRT));
+    }
+
+    @Description("The overview shows the payment and shipping information")
+    @Test(priority = 8)
+    public void overviewShowsPaymentAndShipping() {
+        CheckoutOverviewPage overviewPage = continueToOverview();
+
+        Assert.assertEquals(overviewPage.getPaymentInformation(), "SauceCard #31337");
+        Assert.assertEquals(overviewPage.getShippingInformation(), "Free Pony Express Delivery!");
+    }
+
     private CheckoutOverviewPage continueToOverview() {
         CheckoutInfoPage infoPage = new CheckoutInfoPage(getDriver());
         infoPage.fillInformation("Test", "User", "12345");

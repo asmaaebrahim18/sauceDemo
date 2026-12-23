@@ -10,6 +10,7 @@
             <class name="tests.SelectProductsTest"/>
             <class name="tests.SortProductsTest"/>
             <class name="tests.RemoveProductsTest"/>
+            <class name="tests.CartTest"/>
             <class name="tests.CheckoutTest"/>
         </classes>
     </test>

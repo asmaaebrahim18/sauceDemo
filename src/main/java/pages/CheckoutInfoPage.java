@@ -10,6 +10,7 @@ public class CheckoutInfoPage extends BasePage {
     private final By lastNameField = By.id("last-name");
     private final By postalCodeField = By.id("postal-code");
     private final By continueButton = By.id("continue");
+    private final By cancelButton = By.id("cancel");
     private final By errorMessage = By.cssSelector("[data-test='error']");
 
     public CheckoutInfoPage(WebDriver driver) {
@@ -24,6 +25,11 @@ public class CheckoutInfoPage extends BasePage {
 
     public void clickContinue() {
         click(continueButton);
+    }
+
+    public void clickCancel() {
+        click(cancelButton);
+        waitUntilUrlContains("cart.html");
     }
 
     public String getErrorMessage() {
