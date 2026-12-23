@@ -28,6 +28,8 @@ Defaults are in `src/main/resources/config.properties`.
 |-------|-------|-------|
 | `LoginTest` | 5 valid users, 7 invalid logins, closing the error, 3 pages that need login | 16 |
 | `LogoutTest` | logout, products page blocked after logout | 2 |
+| `ProductsTest` | name and price of 6 products, different images, add all | 8 |
+| `ProductDetailsTest` | details match the list, open by image, add, remove, back | 10 |
 | `SelectProductsTest` | cart badge, cart contents, prices | 3 |
 | `SortProductsTest` | sort by name and by price, both directions | 4 |
 | `RemoveProductsTest` | remove from products page, remove from cart, empty cart | 3 |

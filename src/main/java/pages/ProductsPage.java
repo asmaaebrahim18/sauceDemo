@@ -48,6 +48,28 @@ public class ProductsPage extends BasePage {
         return driver.findElements(productPrices).stream().map(price -> toPrice(price.getText())).toList();
     }
 
+    public void openProductByName(String productName) {
+        click(By.xpath(itemByName(productName) + "//div[@data-test='inventory-item-name']"));
+        waitUntilUrlContains("inventory-item.html");
+    }
+
+    public void openProductByImage(String productName) {
+        click(By.xpath(itemByName(productName) + "//img"));
+        waitUntilUrlContains("inventory-item.html");
+    }
+
+    public String getDescription(String productName) {
+        return getText(By.xpath(itemByName(productName) + "//div[@data-test='inventory-item-desc']"));
+    }
+
+    public double getPrice(String productName) {
+        return toPrice(getText(By.xpath(itemByName(productName) + "//div[@data-test='inventory-item-price']")));
+    }
+
+    public String getImageSource(String productName) {
+        return waitForVisible(By.xpath(itemByName(productName) + "//img")).getAttribute("src");
+    }
+
     private void clickProductButton(String productName, String buttonText) {
         click(By.xpath(itemByName(productName) + "//button[text()='" + buttonText + "']"));
     }
