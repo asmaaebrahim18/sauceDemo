@@ -32,6 +32,22 @@ public class LoginTest extends TestBase {
         Assert.assertEquals(loginPage.getErrorMessage(), expectedError, "Wrong error for: " + caseName);
     }
 
+    @Severity(SeverityLevel.NORMAL)
+    @Description("The password field hides what is typed")
+    @Test(priority = 2)
+    public void passwordIsHidden() {
+        Assert.assertEquals(new LoginPage(getDriver()).getPasswordFieldType(), "password");
+    }
+
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Pressing Enter logs in without clicking the button")
+    @Test(priority = 2)
+    public void loginWithEnterKey() {
+        new LoginPage(getDriver()).loginWithEnterKey(Users.STANDARD, Users.PASSWORD);
+
+        Assert.assertTrue(new ProductsPage(getDriver()).isOpened(), "Products page should open");
+    }
+
     @Severity(SeverityLevel.MINOR)
     @Description("The X button closes the error message")
     @Test(priority = 3)

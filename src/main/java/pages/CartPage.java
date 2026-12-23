@@ -49,6 +49,11 @@ public class CartPage extends BasePage {
         waitUntilUrlContains("inventory.html");
     }
 
+    /** Clicks Checkout without expecting a page to open. */
+    public void pressCheckout() {
+        click(checkoutButton);
+    }
+
     public void clickCheckout() {
         click(checkoutButton);
         waitUntilUrlContains("checkout-step-one");

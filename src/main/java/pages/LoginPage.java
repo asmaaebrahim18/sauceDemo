@@ -1,6 +1,7 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
@@ -23,6 +24,16 @@ public class LoginPage extends BasePage {
 
     public boolean isOpened() {
         return waitForVisible(loginButton).isDisplayed();
+    }
+
+    public void loginWithEnterKey(String userName, String password) {
+        type(userNameField, userName);
+        type(passwordField, password);
+        waitForVisible(passwordField).sendKeys(Keys.ENTER);
+    }
+
+    public String getPasswordFieldType() {
+        return waitForVisible(passwordField).getAttribute("type");
     }
 
     public String getErrorMessage() {

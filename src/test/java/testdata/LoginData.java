@@ -29,6 +29,10 @@ public class LoginData {
                 {"wrong username", "wrong_user", Users.PASSWORD, NO_MATCH},
                 {"wrong password", Users.STANDARD, "wrong_password", NO_MATCH},
                 {"username in capitals", "STANDARD_USER", Users.PASSWORD, NO_MATCH},
+                {"space before username", " " + Users.STANDARD, Users.PASSWORD, NO_MATCH},
+                {"password in capitals", Users.STANDARD, "SECRET_SAUCE", NO_MATCH},
+                {"SQL injection text", "' OR '1'='1", "' OR '1'='1", NO_MATCH},
+                {"very long username", "a".repeat(200), Users.PASSWORD, NO_MATCH},
                 {"locked out user", Users.LOCKED_OUT, Users.PASSWORD,
                         "Epic sadface: Sorry, this user has been locked out."}
         };

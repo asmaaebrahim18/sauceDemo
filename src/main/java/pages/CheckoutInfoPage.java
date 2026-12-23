@@ -27,6 +27,10 @@ public class CheckoutInfoPage extends BasePage {
         click(continueButton);
     }
 
+    public String getLastName() {
+        return waitForVisible(lastNameField).getAttribute("value");
+    }
+
     public void clickCancel() {
         click(cancelButton);
         waitUntilUrlContains("cart.html");

@@ -11,6 +11,8 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Another suite: mvn clean test -Dsuite=src/test/known-bugs-suite.xml -->
+        <suite>src/test/saucedemo-suite.xml</suite>
     </properties>
 
     <dependencies>
@@ -45,7 +47,7 @@
                 <version>3.5.2</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>src/test/saucedemo-suite.xml</suiteXmlFile>
+                        <suiteXmlFile>${suite}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
