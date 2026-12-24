@@ -72,4 +72,16 @@ public class CartTest extends TestBase {
 
         Assert.assertEquals(new ProductDetailsPage(getDriver()).getName(), Products.BACKPACK);
     }
+
+    @Description("A product that was removed can be added again and is counted once")
+    @Test(priority = 6)
+    public void removedProductCanBeAddedAgain() {
+        CartPage cartPage = new CartPage(getDriver());
+        cartPage.removeProduct(Products.BACKPACK);
+        cartPage.continueShopping();
+
+        new ProductsPage(getDriver()).addProductToCart(Products.BACKPACK);
+
+        Assert.assertEquals(new Header(getDriver()).getCartBadgeCount(), 1, "Cart badge should show 1");
+    }
 }

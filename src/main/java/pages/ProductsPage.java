@@ -70,6 +70,11 @@ public class ProductsPage extends BasePage {
         return waitForVisible(By.xpath(itemByName(productName) + "//img")).getAttribute("src");
     }
 
+    /** "Add to cart" or "Remove". */
+    public String getButtonText(String productName) {
+        return getText(By.xpath(itemByName(productName) + "//button"));
+    }
+
     private void clickProductButton(String productName, String buttonText) {
         click(By.xpath(itemByName(productName) + "//button[text()='" + buttonText + "']"));
     }

@@ -11,6 +11,7 @@ import pages.CheckoutInfoPage;
 import pages.CheckoutOverviewPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+import testdata.CheckoutData;
 import testdata.Products;
 import testdata.Users;
 
@@ -130,6 +131,25 @@ public class CheckoutTest extends TestBase {
 
         Assert.assertEquals(overviewPage.getPaymentInformation(), "SauceCard #31337");
         Assert.assertEquals(overviewPage.getShippingInformation(), "Free Pony Express Delivery!");
+    }
+
+    @Description("A fully empty form asks for the first name first")
+    @Test(priority = 9)
+    public void emptyFormAsksForFirstName() {
+        CheckoutInfoPage infoPage = new CheckoutInfoPage(getDriver());
+        infoPage.clickContinue();
+
+        Assert.assertEquals(infoPage.getErrorMessage(), "Error: First Name is required");
+    }
+
+    @Description("Arabic letters, hyphens, apostrophes and letters in the postal code are accepted")
+    @Test(priority = 10, dataProvider = "unusualNames", dataProviderClass = CheckoutData.class)
+    public void unusualNamesAreAccepted(String caseName, String firstName, String lastName, String postalCode) {
+        CheckoutInfoPage infoPage = new CheckoutInfoPage(getDriver());
+        infoPage.fillInformation(firstName, lastName, postalCode);
+        infoPage.clickContinue();
+
+        Assert.assertTrue(new CheckoutOverviewPage(getDriver()).isOpened(), "Should continue with: " + caseName);
     }
 
     private CheckoutOverviewPage continueToOverview() {
