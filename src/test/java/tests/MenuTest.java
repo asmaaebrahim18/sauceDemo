@@ -20,13 +20,13 @@ public class MenuTest extends TestBase {
         new LoginPage(getDriver()).login(Users.STANDARD, Users.PASSWORD);
     }
 
-    @Description("The menu shows its four links")
+    @Description("The menu shows exactly the expected links, in order")
     @Test(priority = 1)
     public void menuShowsAllLinks() {
         SideMenu menu = new SideMenu(getDriver());
         menu.open();
 
-        Assert.assertEquals(menu.getLinkNames(), List.of("All Items", "About", "Logout", "Reset App State"),
+        Assert.assertEquals(menu.getLinkNames(), List.of("All Items", "Dynamic Catalog", "About", "Logout", "Reset App State"),
                 "Wrong menu links");
     }
 
@@ -61,11 +61,13 @@ public class MenuTest extends TestBase {
     @Description("Reset App State empties the cart")
     @Test(priority = 5)
     public void resetAppStateEmptiesCart() {
+        Header header = new Header(getDriver());
         new ProductsPage(getDriver()).addProductToCart(Products.BACKPACK);
+        Assert.assertEquals(header.getCartBadgeCount(), 1, "Cart should hold the product before the reset");
 
         new SideMenu(getDriver()).resetAppState();
 
-        Assert.assertEquals(new Header(getDriver()).getCartBadgeCount(), 0, "Cart should be empty");
+        Assert.assertEquals(header.getCartBadgeCount(), 0, "Cart should be empty");
     }
 
     @Description("Logout also works from the cart page")
