@@ -1,6 +1,7 @@
 package tests;
 
 import components.Header;
+import components.SideMenu;
 import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -47,7 +48,7 @@ public class CartTest extends TestBase {
     @Description("The cart is still there after logout and login")
     @Test(priority = 3)
     public void cartIsKeptAfterLogoutAndLogin() {
-        new Header(getDriver()).logout();
+        new SideMenu(getDriver()).logout();
         new LoginPage(getDriver()).login(Users.STANDARD, Users.PASSWORD);
         Assert.assertTrue(new ProductsPage(getDriver()).isOpened(), "Products page should open");
 

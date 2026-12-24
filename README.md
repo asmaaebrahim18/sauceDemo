@@ -11,7 +11,7 @@ Page Object Model automation for [SauceDemo](https://www.saucedemo.com/).
 ## Structure
 
     src/main/java/pages         one class per page
-    src/main/java/components    parts shared by pages (header)
+    src/main/java/components    parts shared by pages (header, side menu, footer)
     src/main/java/utilities     config, driver, screenshots
     src/test/java/tests         test classes
     src/test/java/listeners     TestNG listeners
@@ -39,6 +39,8 @@ Reports and failure screenshots are saved with each run as `test-results`.
 | `SortProductsTest` | sort by name and by price, both directions | 4 |
 | `RemoveProductsTest` | remove from products page, remove from cart, empty cart | 3 |
 | `CartTest` | continue shopping, refresh, logout and login, item details, open product, add again | 6 |
+| `MenuTest` | all links, close, All Items, About, Reset App State, logout from the cart | 6 |
+| `FooterTest` | 3 social links, copyright | 4 |
 | `CheckoutTest` | required fields, complete order, receipt, tax and total, cancel, overview, empty form, unusual names | 11 |
 
 ## Suspected bugs

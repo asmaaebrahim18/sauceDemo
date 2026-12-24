@@ -12,6 +12,8 @@
             <class name="tests.RemoveProductsTest"/>
             <class name="tests.CartTest"/>
             <class name="tests.CheckoutTest"/>
+            <class name="tests.MenuTest"/>
+            <class name="tests.FooterTest"/>
         </classes>
     </test>
 </suite>

@@ -1,6 +1,7 @@
 package tests;
 
 import components.Header;
+import components.SideMenu;
 import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -51,7 +52,7 @@ public class KnownBugsTest extends TestBase {
         productsPage.addProductToCart(Products.BACKPACK);
 
         Header header = new Header(getDriver());
-        header.resetAppState();
+        new SideMenu(getDriver()).resetAppState();
 
         Assert.assertEquals(header.getCartBadgeCount(), 0, "Cart should be empty");
         Assert.assertEquals(productsPage.getButtonText(Products.BACKPACK), "Add to cart");
