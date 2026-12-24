@@ -41,9 +41,10 @@ Reports and failure screenshots are saved with each run as `test-results`.
 | `CartTest` | continue shopping, refresh, logout and login, item details, open product, add again | 6 |
 | `CheckoutTest` | required fields, complete order, receipt, tax and total, cancel, overview, empty form, unusual names | 11 |
 
-## Suspected bugs
+## Known bugs
 
-These tests assert the expected behaviour, so a failure points to a possible bug.
+These tests assert the expected behaviour, so they fail while the bugs exist.
+All 8 are confirmed: see [BUGS.md](BUGS.md) for steps, results and screenshots.
 They are not part of the main suite.
 
     mvn clean test -Dsuite=src/test/known-bugs-suite.xml
