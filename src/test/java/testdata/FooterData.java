@@ -8,7 +8,7 @@ public class FooterData {
     @DataProvider(name = "socialLinks")
     public static Object[][] socialLinks() {
         return new Object[][]{
-                {"twitter", "https://twitter.com/saucelabs"},
+                {"x", "https://x.com/saucelabs"},
                 {"facebook", "https://www.facebook.com/saucelabs"},
                 {"linkedin", "https://www.linkedin.com/company/sauce-labs/"}
         };
